@@ -17,7 +17,7 @@ let package = Package(
         .target(name: "CountlyNotificationService"),
         .binaryTarget(
             name: "CountlySDKKotlin",
-            url: "https://github.com/angelix/countly-sdk-kmp/releases/download/v0.2.0/CountlySDKKotlin.xcframework.zip", checksum: "b3694fd9afd705c87139ca129ac5d59f00c033db646e1f7f875457f027e704a4"
+            url: "https://github.com/angelix/countly-sdk-kmp/releases/download/v0.3.0/CountlySDKKotlin.xcframework.zip", checksum: "6422ffc93f6b9b5e8dbb1dc83ec90a8c1c10ec1c7674e9ebe250c4db7f94f94b"
         ),
         .target(
             name: "ExportedKotlinPackages",

@@ -263,6 +263,8 @@ void * ly_count_kmp_sdk_CountlyConfig_setParameterTamperingProtectionSalt__Types
 
 void * ly_count_kmp_sdk_CountlyConfig_setProxy__TypesOfArguments__Swift_Optional_Swift_String___(void * self, NSString * _Nullable proxy);
 
+void * ly_count_kmp_sdk_CountlyConfig_setProxy__TypesOfArguments__Swift_Optional_Swift_String__Swift_Bool__(void * self, NSString * _Nullable proxy, _Bool useOnionUrl);
+
 void * ly_count_kmp_sdk_CountlyConfig_setPushIntentAddMetadata__TypesOfArguments__Swift_Bool__(void * self, _Bool enable);
 
 void * ly_count_kmp_sdk_CountlyConfig_setRequestDropAgeHours__TypesOfArguments__Swift_Int32__(void * self, int32_t dropAgeHours);
@@ -876,6 +878,8 @@ _Bool ly_count_kmp_sdk_ModuleRequestQueue_RequestQueue_overwriteAppKeys(void * s
 _Bool ly_count_kmp_sdk_ModuleRequestQueue_RequestQueue_recordMetrics__TypesOfArguments__Swift_Optional_Swift_Dictionary_Swift_String_Swift_String____(void * self, NSDictionary<NSString *, NSString *> * _Nullable metricsOverride);
 
 _Bool ly_count_kmp_sdk_ModuleRequestQueue_RequestQueue_setProxy__TypesOfArguments__Swift_Optional_Swift_String___(void * self, NSString * _Nullable proxy);
+
+_Bool ly_count_kmp_sdk_ModuleRequestQueue_RequestQueue_setProxy__TypesOfArguments__Swift_Optional_Swift_String__Swift_Bool__(void * self, NSString * _Nullable proxy, _Bool useOnionUrl);
 
 _Bool ly_count_kmp_sdk_ModuleSessions_Sessions_beginSession(void * self);
 

@@ -2410,8 +2410,8 @@ extension ExportedKotlinPackages.ly.count.kmp.sdk {
         }
         /// Sends every request of the SDK through a proxy: `host:port` or `http://host:port` names an HTTP proxy,
         /// `socks5://host:port` a SOCKS5 proxy, which is handed the server's host name to resolve. Null or a blank text
-        /// means no proxy. Through a SOCKS5 proxy the requests go to the onion URL, when one is set, see
-        /// [setServerURLOnion].
+        /// means no proxy. The requests go to the server URL, whatever kind the proxy is; an app sends them to the onion
+        /// URL ([setServerURLOnion]) by saying so with the second parameter.
         /// 
         /// While the text is none of these, nothing is sent: the requests stay stored and go out once a proxy that can
         /// be read, or none, is set, and so do the fetch of the behavior settings, the automatic download of the remote
@@ -2427,6 +2427,29 @@ extension ExportedKotlinPackages.ly.count.kmp.sdk {
             proxy: Swift.String?
         ) -> ExportedKotlinPackages.ly.count.kmp.sdk.CountlyConfig {
             return ExportedKotlinPackages.ly.count.kmp.sdk.CountlyConfig.__createClassWrapper(externalRCRef: ly_count_kmp_sdk_CountlyConfig_setProxy__TypesOfArguments__Swift_Optional_Swift_String___(self.__externalRCRef(), proxy ?? nil))
+        }
+        /// Sends every request of the SDK through [proxy], as [setProxy] with the proxy alone does, and says which URL of
+        /// the server the requests go to: with [useOnionUrl] the onion URL, when one is set ([setServerURLOnion]), and
+        /// without it the server URL, whatever kind the proxy is. With an onion URL set the SDK logs which of the two it
+        /// is; with none set, it logs a warning when the onion URL is chosen.
+        /// 
+        /// An app whose users run Tor or name a SOCKS5 proxy of their own tells the two apart that way: only the one of
+        /// Tor reaches an onion service. So does an app that reaches Tor through an HTTP proxy, or on a device whose whole
+        /// network is Tor's.
+        /// 
+        /// The proxy and the choice can be changed while the SDK runs, with
+        /// `Countly.sharedInstance().requestQueue().setProxy(...)`.
+        /// 
+        /// - Parameters:
+        ///   - proxy: the proxy as a text, or null for none
+        ///   - useOnionUrl: true to send to the onion URL, false to send to the server URL
+        /// 
+        /// - Returns: Returns the same config object for convenient linking
+        public final func setProxy(
+            proxy: Swift.String?,
+            useOnionUrl: Swift.Bool
+        ) -> ExportedKotlinPackages.ly.count.kmp.sdk.CountlyConfig {
+            return ExportedKotlinPackages.ly.count.kmp.sdk.CountlyConfig.__createClassWrapper(externalRCRef: ly_count_kmp_sdk_CountlyConfig_setProxy__TypesOfArguments__Swift_Optional_Swift_String__Swift_Bool__(self.__externalRCRef(), proxy ?? nil, useOnionUrl))
         }
         /// Kept for apps that move from the Android SDK, where the setting has no effect either.
         /// 
@@ -2492,12 +2515,13 @@ extension ExportedKotlinPackages.ly.count.kmp.sdk {
         ) -> ExportedKotlinPackages.ly.count.kmp.sdk.CountlyConfig {
             return ExportedKotlinPackages.ly.count.kmp.sdk.CountlyConfig.__createClassWrapper(externalRCRef: ly_count_kmp_sdk_CountlyConfig_setServerURL__TypesOfArguments__Swift_String__(self.__externalRCRef(), serverURL))
         }
-        /// The URL of the Countly server as an onion service. While the proxy ([setProxy]) is a SOCKS proxy, as the one
-        /// of Tor is, every request goes to this URL in place of the server URL, so that it does not leave the Tor
-        /// network. With an HTTP proxy or without a proxy, requests go to the server URL.
+        /// The URL of the Countly server as an onion service. While the app chose it with its proxy,
+        /// `setProxy(proxy, useOnionUrl = true)`, every request goes to this URL in place of the server URL, so that it
+        /// does not leave the Tor network. The SDK does not take a SOCKS proxy for the one of Tor: without that choice,
+        /// requests go to the server URL.
         /// 
         /// It must be an http or https URL, or init throws; with certificate or public key pinning it must be https.
-        /// Null or a blank text means none: a SOCKS proxy then sends to the server URL.
+        /// Null or a blank text means none: every request then goes to the server URL.
         /// 
         /// - Parameters:
         ///   - serverURLOnion: the onion URL of the server, or null for none
@@ -4353,12 +4377,27 @@ extension ExportedKotlinPackages.ly.count.kmp.sdk {
             /// health check unless it was sent. A request on its way when the proxy changes ends as it would have. The
             /// change is not stored: the next init uses the proxy of its config.
             /// 
-            /// Through a SOCKS5 proxy the requests go to the onion URL of the config, when it has one, see
-            /// [CountlyConfig.setServerURLOnion].
+            /// The requests go to the server URL, whatever kind the proxy is. An app sends them to the onion URL of the
+            /// config ([CountlyConfig.setServerURLOnion]) by saying so with the second parameter.
             public func setProxy(
                 proxy: Swift.String?
             ) -> Swift.Void {
                 return { ly_count_kmp_sdk_ModuleRequestQueue_RequestQueue_setProxy__TypesOfArguments__Swift_Optional_Swift_String___(self.__externalRCRef(), proxy ?? nil); return () }()
+            }
+            /// Sends the stored requests and every later request through [proxy], as [setProxy] with the proxy alone does,
+            /// and to the URL of the server the app chooses: with [useOnionUrl] the onion URL of the config, when it has
+            /// one ([CountlyConfig.setServerURLOnion]), and without it the server URL, whatever kind the proxy is. For a
+            /// config with an onion URL the SDK logs which of the two it is; for one without, it logs a warning when the
+            /// onion URL is chosen.
+            /// 
+            /// The proxy and the choice change together: no request goes through one proxy to the URL chosen for
+            /// another. With the proxy in force and another choice, only where the requests go changes. The choice is
+            /// not stored either: the next init uses the one of its config.
+            public func setProxy(
+                proxy: Swift.String?,
+                useOnionUrl: Swift.Bool
+            ) -> Swift.Void {
+                return { ly_count_kmp_sdk_ModuleRequestQueue_RequestQueue_setProxy__TypesOfArguments__Swift_Optional_Swift_String__Swift_Bool__(self.__externalRCRef(), proxy ?? nil, useOnionUrl); return () }()
             }
         }
         package override init(
